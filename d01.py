@@ -19,12 +19,12 @@ import numpy as np
 #    OpenCV'nin en klasik "tuzağı" budur.
 # ----------------------------------------------------------
 YOL = "resim/renk.gif"
-gorsel = cv2.imread(YOL)
+gorsel = cv2.imread(YOL) # goruntu dosyasi NumPy dizisine cevrilir.
 
 if gorsel is None:
     print(f"[!] '{YOL}' okunamadı. Yerine yapay bir test görüntüsü üretiliyor.")
     gorsel = np.zeros((300, 400, 3), dtype=np.uint8)
-    cv2.rectangle(gorsel, (50, 50), (350, 250), (0, 165, 255), -1)   # turuncu
+    cv2.rectangle(gorsel, (50, 50), (350, 250), (0, 165, 255), -1)   # (50,50)-> sol ust kose, (350,250)-> sag alt kose, turuncu
     cv2.circle(gorsel, (200, 150), 60, (255, 0, 0), -1)              # mavi
 
 # ----------------------------------------------------------
@@ -40,8 +40,7 @@ print(f"  Genişlik        : {genislik} piksel")
 print(f"  Yükseklik       : {yukseklik} piksel")
 print(f"  Kanal sayısı    : {kanal}   ->  B, G, R")
 print(f"  Veri tipi       : {gorsel.dtype}  ->  her piksel 0-255 arası")
-print(f"  Toplam piksel   : {gorsel.size:,} sayı "
-      f"({genislik} x {yukseklik} x {kanal})")
+print(f"  Toplam piksel   : {gorsel.size:,} sayı "f"({genislik} x {yukseklik} x {kanal})")
 print(f"  Bellekte        : {gorsel.nbytes / 1024:.1f} KB")
 
 # ----------------------------------------------------------
@@ -57,7 +56,7 @@ print(" ORTADAKİ TEK PİKSEL")
 print("=" * 55)
 print(f"  Konum           : (x={x}, y={y})")
 print(f"  Değer           : B={b}  G={g}  R={r}")
-print(f"  Not             : Bu 3 sayı, ekranda gördüğünüz o rengin TAMAMI.")
+print(f"  Not             : Bu 3 sayi, ekranda gördüğünüz o rengin TAMAMI.")
 
 # ----------------------------------------------------------
 # 4) Kanalları ayır ve tek tek göster
@@ -71,15 +70,15 @@ print(" KANAL ORTALAMALARI (görüntüde hangi renk baskın?)")
 print("=" * 55)
 print(f"  Mavi   ortalama : {mavi.mean():6.1f}")
 print(f"  Yeşil  ortalama : {yesil.mean():6.1f}")
-print(f"  Kırmızı ortalama: {kirmizi.mean():6.1f}")
+print(f"  Kirmizi ortalama: {kirmizi.mean():6.1f}")
 
 # Kanalları yan yana göstermek için gri görüntüleri 3 kanala çeviriyoruz
 def griyi_renklendir(kanal_gorsel, renk_indeksi):
-    """Tek kanalı, kendi renginde görünecek şekilde 3 kanala açar."""
-    bos = np.zeros_like(kanal_gorsel)
-    katmanlar = [bos, bos, bos]
+    """Tek kanali, kendi renginde görünecek şekilde 3 kanala açar."""
+    bos = np.zeros_like(kanal_gorsel) # np.zeros((h,w),dtype=kanal_gorsel.dtype) yazmak ile esdeger
+    katmanlar = [bos, bos, bos] # BGR kanallari baslangicta bos (siyah) yapilir.
     katmanlar[renk_indeksi] = kanal_gorsel
-    return cv2.merge(katmanlar)
+    return cv2.merge(katmanlar) # 3 tek kanal tekrar (h,w,3) BGR goruntusu olarak birlestirilir.
 
 panel_ust = np.hstack([gorsel, griyi_renklendir(mavi, 0)])
 panel_alt = np.hstack([griyi_renklendir(yesil, 1), griyi_renklendir(kirmizi, 2)])
