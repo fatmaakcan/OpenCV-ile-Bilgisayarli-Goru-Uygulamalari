@@ -23,7 +23,8 @@
 
 | Dosya | Açıklama |
 | :--- | :--- |
-| `d00_ilk-kurulum.py` | Python, OpenCV, NumPy, Matplotlib ve Pillow sürümlerini yazdırır; `300×400` siyah tuvale yeşil daire ve metin çizerek ortamı test eder. |
+| `d00_ilk-kurulum.py` | Python, OpenCV, NumPy, Matplotlib ve Pillow sürümlerini yazdırır; `300×400` siyah tuvale yeşil daire ve metin çizerek ortamı test eder.<br><img src="d00.png" alt="d00 cikti gorseli" width="240"> |
+
 | `d01.py` | `resim/renk.gif` dosyasını (yoksa yedek çizimi) BGR okur; `shape`/`dtype`/kanal ortalamalarını yazdırır ve orijinal + B/G/R kanallarını 2×2 panelde gösterir. |
 | `d02-1.py` | `resim/renk2.gif` (yoksa yedek çizim) yükler, boyut/kanal bilgilerini yazdırır ve tek pencerede görüntüler. |
 | `d02-2.py` | `resim_alma()` ve `kamera_alma()` fonksiyonlarıyla görsel ve aynalanmış canlı kamera akışı sunar; `q` ile çıkış yapar. |
